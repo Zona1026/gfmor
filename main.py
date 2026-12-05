@@ -10,7 +10,7 @@ from core.maintenance import MaintenanceMiddleware
 app = FastAPI(
     title="GFmotor API",
     description="GFmotor 改車系統的後端 API。",
-    version="0.22.5",
+    version="0.22.6",
 )
 
 
