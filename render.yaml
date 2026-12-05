@@ -5,8 +5,10 @@ services:
     env: python
     plan: free
     buildCommand: "pip install -r requirements.txt"
-    startCommand: "alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port $PORT"
+    startCommand: "python scripts/start_server.py"
     envVars:
+      - key: MAINTENANCE_MODE
+        value: "true"
       - key: DATABASE_URL
         sync: false
       - key: SECRET_KEY
@@ -45,6 +47,8 @@ services:
     envVars:
       - key: VITE_API_URL
         value: "https://gfmotor-api.onrender.com/api"
+      - key: VITE_MAINTENANCE_MODE
+        value: "true"
     headers:
       - path: /sw.js
         name: Cache-Control

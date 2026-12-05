@@ -4,6 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 
 from core.config import settings
+from core.maintenance import MaintenanceMiddleware
 
 
 app = FastAPI(
@@ -14,6 +15,9 @@ app = FastAPI(
 
 
 frontend_url = settings.FRONTEND_URL
+
+# Register before CORS so maintenance responses retain CORS headers.
+app.add_middleware(MaintenanceMiddleware)
 
 app.add_middleware(
     CORSMiddleware,

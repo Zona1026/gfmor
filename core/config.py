@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     FRONTEND_URL: str = "http://127.0.0.1:5173"
+    # Keep business requests away from the database during the upgrade.
+    MAINTENANCE_MODE: bool = True
     PORTFOLIO_STORAGE: str = "cloudinary"
     PORTFOLIO_UPLOAD_DIR: str = "uploads/portfolio"
     CLOUDINARY_CLOUD_NAME: Optional[str] = None

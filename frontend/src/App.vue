@@ -1,5 +1,6 @@
 <template>
-  <div id="main-app">
+  <Maintenance v-if="showMaintenance" />
+  <div v-else id="main-app">
     <Navbar v-if="!isAdminRoute" />
     <main class="main-content" :class="{ 'admin-layout': isAdminRoute }">
       <router-view v-slot="{ Component }">
@@ -9,8 +10,8 @@
       </router-view>
     </main>
     <Footer v-if="!isAdminRoute" />
-    <PWABadge />
   </div>
+  <PWABadge />
 </template>
 
 <script setup>
@@ -22,8 +23,11 @@ import { useRoute } from 'vue-router';
 import Navbar from './components/layout/Navbar.vue';
 import Footer from './components/layout/Footer.vue';
 import PWABadge from './components/PWABadge.vue';
+import Maintenance from './views/Maintenance.vue';
+import { isMaintenancePage } from './utils/maintenance';
 
 const route = useRoute();
+const showMaintenance = computed(() => isMaintenancePage(route.path));
 const auth = useAuthStore();
 const adminTheme = useAdminThemeStore();
 watch([() => route.path, () => auth.adminToken, () => auth.adminUser?.username], () => {

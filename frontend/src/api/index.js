@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { MAINTENANCE_MODE } from '../utils/maintenance';
 
 // 1. 建立 Axios 實例
 const apiClient = axios.create({
@@ -41,6 +42,12 @@ const redirectToAdminLogin = () => {
 // 未來會在此處加入邏輯，自動在每個請求的 header 中附上 JWT
 apiClient.interceptors.request.use(
   (config) => {
+    if (MAINTENANCE_MODE && !['get', 'head', 'options'].includes((config.method || 'get').toLowerCase())) {
+      return Promise.reject(new axios.AxiosError(
+        '系統升級中，暫停資料寫入，請稍後再試。', 'MAINTENANCE_MODE', config,
+        undefined, { status: 503, data: { detail: '系統升級中，暫停資料寫入，請稍後再試。' } },
+      ));
+    }
     const adminToken = localStorage.getItem('adminToken');
     const userToken = localStorage.getItem('token');
     const isAdminRoute = isAdminPage();

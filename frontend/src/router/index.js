@@ -1,3 +1,4 @@
+import { isMaintenancePage } from '../utils/maintenance'
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
 import Login from '../views/Login.vue'
@@ -269,6 +270,8 @@ const router = createRouter({
 
 // 全域導航守衛
 router.beforeEach((to, from) => {
+  // Let App render maintenance without mounting member pages or auth flows.
+  if (isMaintenancePage(to.path)) return true;
   const authStore = useAuthStore()
 
   if (authStore.adminToken && authStore.isAdminSessionIdle()) {
